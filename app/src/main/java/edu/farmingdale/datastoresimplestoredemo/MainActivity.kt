@@ -12,9 +12,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -68,12 +73,24 @@ fun DataStoreDemo(modifier: Modifier) {
     val store = AppStorage(LocalContext.current)
     val appPrefs = store.appPreferenceFlow.collectAsState(AppPreferences())
     val coroutineScope = rememberCoroutineScope()
+
+    /**made a user name to hold the value then change it when the,
+     * button is clicked.
+     */
+    var username by remember { mutableStateOf("") }
     Column (modifier = Modifier.padding(50.dp)) {
+
+        //Displays all the saved values in the datastore
         Text("Values = ${appPrefs.value.userName}, " +
                 "${appPrefs.value.highScore}, ${appPrefs.value.darkMode}")
+
+        TextField(value = username, onValueChange = { username = it }, label = { Text("Username") })
+
         Button(onClick = {
             coroutineScope.launch {
-                store.saveUsername("somevaluehere")
+                store.saveUsername(username)
+                //store.saveHighScore(100)//this is used just to see if the method i wrote works for todo 1
+                //store.saveTheme(true)//this is used just to see if the method i wrote works for todo 1
             }
 
         }) {
@@ -83,8 +100,8 @@ fun DataStoreDemo(modifier: Modifier) {
 }
 
 // ToDo 1: Modify the App to store a high score and a dark mode preference FINISHED
-// ToDo 2: Modify the APP to store the username through a text field
-// ToDo 3: Modify the App to save the username when the button is clicked
-// ToDo 4: Modify the App to display the values stored in the DataStore
+// ToDo 2: Modify the APP to store the username through a text field FINISHED
+// ToDo 3: Modify the App to save the username when the button is clicked FINISHED
+// ToDo 4: Modify the App to display the values stored in the DataStore FINISHED
 
 
